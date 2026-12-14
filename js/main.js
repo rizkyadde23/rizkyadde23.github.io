@@ -1,92 +1,82 @@
 /* ============ DATA ============ */
 const techStack = [
-  { name: "HTML5", category: "frontend", level: 95, icon: "html5" },
-  { name: "CSS3", category: "frontend", level: 95, icon: "css3" },
-  { name: "JavaScript", category: "frontend", level: 90, icon: "javascript" },
-  { name: "React", category: "frontend", level: 85, icon: "react" },
-  { name: "Vue.js", category: "frontend", level: 80, icon: "vuejs" },
-  { name: "Tailwind CSS", category: "frontend", level: 90, icon: "tailwindcss" },
+  { name: "HTML5", category: "frontend", icon: "html5-plain" },
+  { name: "CSS3", category: "frontend", icon: "css3-plain" },
+  { name: "JavaScript", category: "frontend", icon: "javascript-plain" },
+  { name: "React", category: "frontend", icon: "react-plain" },
+  { name: "Vue.js", category: "frontend", icon: "vuejs-plain" },
+  { name: "Tailwind CSS", category: "frontend", icon: "tailwindcss-plain" },
 
-  { name: "Node.js", category: "backend", level: 80, icon: "nodejs" },
-  { name: "Express.js", category: "backend", level: 80, icon: "express" },
-  { name: "MongoDB", category: "backend", level: 75, icon: "mongodb" },
-  { name: "PostgreSQL", category: "backend", level: 70, icon: "postgresql" },
-  { name: "REST API", category: "backend", level: 85, icon: "fastapi" },
+  { name: "Node.js", category: "backend", icon: "nodejs-plain" },
+  { name: "MongoDB", category: "backend", icon: "mongodb-plain" },
+  { name: "PostgreSQL", category: "backend", icon: "postgresql-plain" },
+  { name: "REST API", category: "backend", icon: "fastapi-plain" },
 
-  { name: "Git", category: "tools", level: 90, icon: "git" },
-  { name: "Figma", category: "tools", level: 88, icon: "figma" },
-  { name: "VSCode", category: "tools", level: 95, icon: "vscode" },
-  { name: "ChatGPT/Claude", category: "tools", level: 90, icon: "openai" },
-  { name: "Webpack", category: "tools", level: 70, icon: "webpack" },
+  { name: "Git", category: "tools", icon: "github-plain" },
+  { name: "Figma", category: "tools", icon: "figma-plain" },
+  { name: "VSCode", category: "tools", icon: "vscode-plain" },
+  { name: "AI Agent", category: "tools", icon: "claudecode-plain" },
 ];
 
 const projects = [
   {
     id: 1,
-    title: "E-Commerce Platform",
-    description:
-      "Platform e-commerce full-stack dengan React, Node.js, dan MongoDB. Fitur cart, payment integration, user auth, dan dashboard admin.",
+    title: "Template 1",
+    description: "Lorem ",
     tags: ["React", "Node.js", "MongoDB", "Stripe"],
     image: "fas fa-shopping-cart",
-    repo: "https://github.com/rizkyaddrachmad/ecommerce-platform",
+    repo: "https://github.com",
   },
   {
     id: 2,
-    title: "Portfolio Dashboard",
-    description:
-      "Dashboard interaktif untuk memantau project, stats, dan analytics real-time. Dibangun dengan Vue.js dan Firebase.",
+    title: "Template 2",
+    description: "Lorem",
     tags: ["Vue.js", "Firebase", "Chart.js", "Responsive"],
     image: "fas fa-chart-line",
-    repo: "https://github.com/rizkyaddrachmad/portfolio-dashboard",
+    repo: "https://github.com",
   },
   {
     id: 3,
-    title: "Mobile App UI Kit",
-    description:
-      "Komprehensif mobile UI kit library dengan 50+ komponen reusable. Figma design system + React component library.",
+    title: "Template 3",
+    description: "Lorem",
     tags: ["Figma", "React", "Design System", "Storybook"],
     image: "fas fa-mobile-alt",
-    repo: "https://github.com/rizkyaddrachmad/mobile-ui-kit",
+    repo: "https://github.com",
   },
   {
     id: 4,
-    title: "UI Kit",
-    description:
-      "UI kit library dengan 50+ komponen reusable. Figma design system + React component library.",
+    title: "Template 4",
+    description: "Lorem",
     tags: ["Figma", "React", "Design System", "Storybook"],
     image: "fas fa-mobile-alt",
-    repo: "https://github.com/rizkyaddrachmad/mobile-ui-kit",
+    repo: "https://github.com",
   },
 ];
 
 const experience = [
   {
     year: "2023 - Present",
-    title: "Senior Frontend Developer",
-    company: "Tech Studio Jakarta",
-    details:
-      "Lead frontend team, architect scalable components, mentor junior developers. Implemented performance optimization reducing load time 60%.",
+    title: "Template 1",
+    company: "Tech Studio",
+    details: "Lorem",
   },
   {
     year: "2021 - 2023",
-    title: "Full-Stack Developer",
-    company: "Digital Agency Plus",
-    details:
-      "Developed 15+ client projects, built REST APIs, managed databases. Specialized in React ecosystem dan responsive design.",
+    title: "Template 2",
+    company: "Digital Agency",
+    details: "Lorem",
   },
   {
     year: "2020 - 2021",
-    title: "Frontend Developer",
+    title: "Template 3",
     company: "Startup Momentum",
-    details:
-      "Built UI components, optimized web performance. Learned agile development dan collaborated dengan cross-functional teams.",
+    details: "Lorem",
   },
   {
     year: "2019 - 2020",
-    title: "Web Developer Intern",
-    company: "PT. Web Solutions",
-    details:
-      "First professional role. Learned HTML, CSS, JavaScript foundations. Contributed to 5+ live projects.",
+    title: "Template 4",
+    company: "Web Solutions",
+    details: "Lorem",
   },
 ];
 
@@ -108,35 +98,35 @@ const education = [
 const certificates = [
   {
     id: 1,
-    title: "React Advanced Patterns",
-    issuer: "Udemy",
+    title: "Template 1",
+    issuer: "Lorem",
     year: "2023",
     image: "fas fa-certificate",
-    credentialLink: "https://udemy.com/certificate/react-advanced",
+    credentialLink: "https://udemy.com/certificate",
   },
   {
     id: 2,
-    title: "Full-Stack Web Development",
-    issuer: "Codecademy",
+    title: "Template 2",
+    issuer: "Lorem",
     year: "2022",
     image: "fas fa-certificate",
-    credentialLink: "https://codecademy.com/certificate/fullstack",
+    credentialLink: "https://codecademy.com/certificate",
   },
   {
     id: 3,
-    title: "UI/UX Design Fundamentals",
-    issuer: "Google Design Academy",
+    title: "Template 3",
+    issuer: "Lorem",
     year: "2022",
     image: "fas fa-certificate",
-    credentialLink: "https://google.com/certificate/uiux",
+    credentialLink: "https://google.com",
   },
   {
     id: 4,
-    title: "JavaScript Mastery",
-    issuer: "freeCodeCamp",
+    title: "Template 4",
+    issuer: "Lorem",
     year: "2021",
     image: "fas fa-certificate",
-    credentialLink: "https://freecodecamp.org/certificate/js",
+    credentialLink: "https://freecodecamp.org",
   },
 ];
 
@@ -146,7 +136,7 @@ function renderTechStack() {
   techGrid.innerHTML = techStack
     .map(
       (tech, index) => `
-    <div class="tech-card" data-category="${tech.category}" style="animation-delay: ${index * 0.08}s">
+    <div class="tech-card" data-category="${tech.category}">
       <div class="tech-card__icon"><i class="devicon-${tech.icon} colored" style="font-size: 3.5rem;"></i></div>
       <div class="tech-card__name">${tech.name}</div>
     </div>
@@ -451,8 +441,12 @@ function setupModalClose() {
 function setupSpideyLoader() {
   const loader = document.querySelector(".spidey-loader-container");
   const rope = document.querySelector(".spidey-loader-container .rope");
-  const eyes = document.querySelectorAll(".spidey-loader-container .eye-l, .spidey-loader-container .eye-r");
-  const hands = document.querySelectorAll(".spidey-loader-container .hand-l, .spidey-loader-container .hand-r");
+  const eyes = document.querySelectorAll(
+    ".spidey-loader-container .eye-l, .spidey-loader-container .eye-r",
+  );
+  const hands = document.querySelectorAll(
+    ".spidey-loader-container .hand-l, .spidey-loader-container .hand-r",
+  );
   const web = document.querySelector(".spidey-web");
   const anchor = document.querySelector(".spidey-anchor");
 
@@ -589,7 +583,9 @@ function setupSpideyLoader() {
 
     // Update web line
     if (web) {
-      const webLength = Math.sqrt(Math.pow(currentX - anchorX, 2) + Math.pow(currentY - anchorY, 2));
+      const webLength = Math.sqrt(
+        Math.pow(currentX - anchorX, 2) + Math.pow(currentY - anchorY, 2),
+      );
       web.style.height = webLength + "px";
       web.style.transform = `translateX(-50%) rotate(${Math.atan2(currentY - anchorY, currentX - anchorX) * (180 / Math.PI)}deg)`;
     }
