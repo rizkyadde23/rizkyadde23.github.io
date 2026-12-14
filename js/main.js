@@ -147,26 +147,12 @@ function renderTechStack() {
     .map(
       (tech, index) => `
     <div class="tech-card" data-category="${tech.category}" style="animation-delay: ${index * 0.08}s">
-      <div class="tech-card__icon"><img src="https://devicons.dev/icon/${tech.icon}" alt="${tech.name} icon" loading="lazy" /></div>
+      <div class="tech-card__icon"><i class="devicon-${tech.icon} colored" style="font-size: 3.5rem;"></i></div>
       <div class="tech-card__name">${tech.name}</div>
-      <div class="tech-card__level">${tech.level}%</div>
-      <div class="level-bar">
-        <div class="level-bar__fill" style="width: 0%"></div>
-      </div>
     </div>
   `,
     )
     .join("");
-
-  // Animate level bars on page load
-  setTimeout(() => {
-    document.querySelectorAll(".level-bar__fill").forEach((bar, i) => {
-      const tech = techStack[i];
-      setTimeout(() => {
-        bar.style.width = tech.level + "%";
-      }, i * 50);
-    });
-  }, 100);
 }
 
 function renderProjects() {
