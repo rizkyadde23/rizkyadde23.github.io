@@ -445,6 +445,180 @@ function setupModalClose() {
   modalOverlay.addEventListener("click", closeCertModal);
 }
 
+/* ============ SPIDEY LOADER INTERACTIVITY ============ */
+/* From Uiverse.io by TechByElijah - https://uiverse.io/TechByElijah/ugly-termite-49 */
+/* MIT License, Copyright (c) TechByElijah (Eli-gantStyle) */
+function setupSpideyLoader() {
+  const loader = document.querySelector(".spidey-loader-container");
+  const rope = document.querySelector(".spidey-loader-container .rope");
+  const eyes = document.querySelectorAll(".spidey-loader-container .eye-l, .spidey-loader-container .eye-r");
+  const hands = document.querySelectorAll(".spidey-loader-container .hand-l, .spidey-loader-container .hand-r");
+  const web = document.querySelector(".spidey-web");
+  const anchor = document.querySelector(".spidey-anchor");
+
+  let isDragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let velocityX = 0;
+  let velocityY = 0;
+  const maxRadius = 130;
+  const friction = 0.92;
+
+  // Store initial anchor position
+  const anchorRect = anchor.getBoundingClientRect();
+  const loaderRect = loader.getBoundingClientRect();
+  const anchorX = anchorRect.left - loaderRect.left + anchorRect.width / 2;
+  const anchorY = anchorRect.top - loaderRect.top + anchorRect.height / 2;
+
+  // Hand animation (sine wave when not dragging)
+  let handPhase = 0;
+  setInterval(() => {
+    if (!isDragging) {
+      handPhase += 0.05;
+      const handSwing = Math.sin(handPhase) * 15;
+      hands.forEach((hand, i) => {
+        const isRight = hand.classList.contains("hand-r");
+        const baseRotation = isRight ? -22 : 22;
+        hand.style.transform = `rotate(${baseRotation + handSwing}deg)`;
+      });
+    }
+  }, 30);
+
+  // Eye interaction (hover = red, click = green)
+  eyes.forEach((eye) => {
+    eye.addEventListener("mouseenter", () => {
+      eye.style.backgroundColor = "#ff0000";
+    });
+    eye.addEventListener("mouseleave", () => {
+      eye.style.backgroundColor = "#ffffff";
+    });
+    eye.addEventListener("click", () => {
+      eye.style.backgroundColor = "#00ff00";
+      setTimeout(() => {
+        eye.style.backgroundColor = "#ffffff";
+      }, 300);
+    });
+  });
+
+  loader.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    loader.classList.add("dragging");
+    const rect = rope.getBoundingClientRect();
+    const loaderRect = loader.getBoundingClientRect();
+    offsetX = e.clientX - loaderRect.left - currentX;
+    offsetY = e.clientY - loaderRect.top - currentY;
+  });
+
+  document.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+
+    const loaderRect = loader.getBoundingClientRect();
+    const newX = e.clientX - loaderRect.left - offsetX;
+    const newY = e.clientY - loaderRect.top - offsetY;
+
+    // Calculate distance from anchor
+    const dx = newX - anchorX;
+    const dy = newY - anchorY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    // Constrain to maxRadius
+    if (distance > maxRadius) {
+      const angle = Math.atan2(dy, dx);
+      currentX = anchorX + Math.cos(angle) * maxRadius;
+      currentY = anchorY + Math.sin(angle) * maxRadius;
+    } else {
+      currentX = newX;
+      currentY = newY;
+    }
+
+    updateSpideyPosition();
+  });
+
+  document.addEventListener("mouseup", () => {
+    isDragging = false;
+    loader.classList.remove("dragging");
+    // Spring return to center
+    animateReturn();
+  });
+
+  // Touch support
+  loader.addEventListener("touchstart", (e) => {
+    isDragging = true;
+    loader.classList.add("dragging");
+    const touch = e.touches[0];
+    const rect = rope.getBoundingClientRect();
+    const loaderRect = loader.getBoundingClientRect();
+    offsetX = touch.clientX - loaderRect.left - currentX;
+    offsetY = touch.clientY - loaderRect.top - currentY;
+  });
+
+  document.addEventListener("touchmove", (e) => {
+    if (!isDragging) return;
+    const touch = e.touches[0];
+    const loaderRect = loader.getBoundingClientRect();
+    const newX = touch.clientX - loaderRect.left - offsetX;
+    const newY = touch.clientY - loaderRect.top - offsetY;
+
+    const dx = newX - anchorX;
+    const dy = newY - anchorY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    if (distance > maxRadius) {
+      const angle = Math.atan2(dy, dx);
+      currentX = anchorX + Math.cos(angle) * maxRadius;
+      currentY = anchorY + Math.sin(angle) * maxRadius;
+    } else {
+      currentX = newX;
+      currentY = newY;
+    }
+
+    updateSpideyPosition();
+  });
+
+  document.addEventListener("touchend", () => {
+    isDragging = false;
+    loader.classList.remove("dragging");
+    animateReturn();
+  });
+
+  function updateSpideyPosition() {
+    rope.style.transform = `translateX(calc(-50% + ${currentX - anchorX}px)) rotate(${Math.atan2(currentY - anchorY, currentX - anchorX) * (180 / Math.PI)}deg)`;
+    loader.style.transform = `translate(${currentX}px, ${currentY}px)`;
+
+    // Update web line
+    if (web) {
+      const webLength = Math.sqrt(Math.pow(currentX - anchorX, 2) + Math.pow(currentY - anchorY, 2));
+      web.style.height = webLength + "px";
+      web.style.transform = `translateX(-50%) rotate(${Math.atan2(currentY - anchorY, currentX - anchorX) * (180 / Math.PI)}deg)`;
+    }
+  }
+
+  function animateReturn() {
+    const springStrength = 0.1;
+    const returnInterval = setInterval(() => {
+      velocityX += (anchorX - currentX) * springStrength;
+      velocityY += (anchorY - currentY) * springStrength;
+
+      velocityX *= friction;
+      velocityY *= friction;
+
+      currentX += velocityX;
+      currentY += velocityY;
+
+      updateSpideyPosition();
+
+      if (Math.abs(velocityX) < 0.5 && Math.abs(velocityY) < 0.5) {
+        currentX = anchorX;
+        currentY = anchorY;
+        updateSpideyPosition();
+        clearInterval(returnInterval);
+      }
+    }, 16);
+  }
+}
+
 /* ============ INIT ============ */
 function init() {
   renderTechStack();
@@ -461,6 +635,7 @@ function init() {
   setupSmoothScroll();
   setupContactForm();
   setupModalClose();
+  setupSpideyLoader();
 
   // Add staggered animation to project cards
   document.querySelectorAll(".project-card").forEach((card, i) => {
