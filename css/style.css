@@ -862,6 +862,18 @@ main > section {
   box-shadow: 3px 3px 0px var(--ink-dark);
 }
 
+.btn--primary.is-loading {
+  cursor: wait;
+}
+
+.btn--primary.is-loading {
+  cursor: wait;
+}
+
+.btn--primary.is-loading .fa-spin {
+  animation: spin 1s linear infinite;
+}
+
 .btn--secondary {
   background-color: white;
   color: var(--ink-dark);

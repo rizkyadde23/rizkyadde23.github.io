@@ -413,8 +413,9 @@ function setupContactForm() {
   const form = document.getElementById("contactForm");
   const notification = document.getElementById("formNotification");
   const notificationText = document.getElementById("notificationText");
+  const submitBtn = form.querySelector('button[type="submit"]');
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const name = document.getElementById("nameInput").value.trim();
@@ -447,11 +448,44 @@ function setupContactForm() {
 
     if (!isValid) return;
 
-    // Success
-    notificationText.innerHTML = `<i class="fas fa-check-circle"></i> Terima kasih, ${name}! Pesan Anda telah diterima. Saya akan segera menghubungi Anda!`;
-    notification.classList.remove("hidden");
+    // Loading state
+    const originalBtnHTML = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.classList.add("is-loading");
+    submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> SENDING...`;
 
-    form.reset();
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "ef8c661c-75c0-45c2-acb0-35870dd81508",
+          name,
+          email,
+          message,
+        }),
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        notificationText.innerHTML = `<i class="fas fa-check-circle"></i> Terima kasih, ${name}! Pesan Anda telah diterima. Saya akan segera menghubungi Anda!`;
+        notification.classList.remove("hidden");
+        form.reset();
+      } else {
+        notificationText.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Kirim gagal: ${data.message || "Unknown error"}`;
+        notification.classList.remove("hidden");
+      }
+    } catch (err) {
+      notificationText.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Terjadi kesalahan jaringan. Coba lagi nanti.`;
+      notification.classList.remove("hidden");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove("is-loading");
+      submitBtn.innerHTML = originalBtnHTML;
+    }
 
     setTimeout(() => {
       notification.classList.add("hidden");
