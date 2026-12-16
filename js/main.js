@@ -21,11 +21,12 @@ const techStack = [
 const projects = [
   {
     id: 1,
-    title: "Template 1",
-    description: "Lorem ",
-    tags: ["React", "Node.js", "MongoDB", "Stripe"],
-    image: "fas fa-shopping-cart",
-    repo: "https://github.com",
+    title: "Trabass",
+    description:
+      "Sistem Keamanan Sepeda Sewa Berbasis IoT. Menggunakan perangkat mikrokontroler ESP32 dan sensor GPS Neo-6M dengan memanfaatkan jaringan GSM dari modul SIM800L untuk mengupload data melalui MQTT",
+    tags: ["React", "Node.js", "Mysql", "Mosquitto", "Arduino", "Midtrans"],
+    image: "assets/images/projects/project-1.jpeg",
+    repo: "https://github.com/rizkyadde23/Trabass_IoT_Frontend",
   },
   {
     id: 2,
@@ -135,7 +136,7 @@ const certificates = [
     year: "2021",
     image: "assets/images/certificates/cert-5.jpg",
     credentialLink: "https://freecodecamp.org",
-  }
+  },
 ];
 
 /* ============ RENDER FUNCTIONS ============ */
@@ -160,7 +161,9 @@ function renderProjects() {
       (project, index) => `
     <div class="project-card" style="animation-delay: ${index * 0.15}s">
       <div class="project-card__badge">MISSION ${String(index + 1).padStart(2, "0")}</div>
-      <div class="project-card__image"><i class="${project.image}"></i></div>
+      <div class="project-card__image">
+        <img src="${project.image}" alt="${project.title}" loading="lazy" />
+      </div>
       <div class="project-card__content">
         <h3 class="project-card__title">${project.title}</h3>
         <p class="project-card__description">${project.description}</p>
