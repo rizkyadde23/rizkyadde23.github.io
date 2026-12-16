@@ -101,7 +101,7 @@ const certificates = [
     title: "Template 1",
     issuer: "Lorem",
     year: "2023",
-    image: "fas fa-certificate",
+    image: "assets/images/certificates/cert-1.jpg",
     credentialLink: "https://udemy.com/certificate",
   },
   {
@@ -109,7 +109,7 @@ const certificates = [
     title: "Template 2",
     issuer: "Lorem",
     year: "2022",
-    image: "fas fa-certificate",
+    image: "assets/images/certificates/cert-2.jpg",
     credentialLink: "https://codecademy.com/certificate",
   },
   {
@@ -117,7 +117,7 @@ const certificates = [
     title: "Template 3",
     issuer: "Lorem",
     year: "2022",
-    image: "fas fa-certificate",
+    image: "assets/images/certificates/cert-3.jpg",
     credentialLink: "https://google.com",
   },
   {
@@ -125,9 +125,17 @@ const certificates = [
     title: "Template 4",
     issuer: "Lorem",
     year: "2021",
-    image: "fas fa-certificate",
+    image: "assets/images/certificates/cert-4.jpg",
     credentialLink: "https://freecodecamp.org",
   },
+  {
+    id: 5,
+    title: "Template 5",
+    issuer: "Lorem",
+    year: "2021",
+    image: "assets/images/certificates/cert-5.jpg",
+    credentialLink: "https://freecodecamp.org",
+  }
 ];
 
 /* ============ RENDER FUNCTIONS ============ */
@@ -135,7 +143,7 @@ function renderTechStack() {
   const techGrid = document.getElementById("techGrid");
   techGrid.innerHTML = techStack
     .map(
-      (tech, index) => `
+      (tech) => `
     <div class="tech-card" data-category="${tech.category}">
       <div class="tech-card__icon"><i class="devicon-${tech.icon} colored" style="font-size: 3.5rem;"></i></div>
       <div class="tech-card__name">${tech.name}</div>
@@ -208,40 +216,63 @@ function renderEducation() {
 
 function renderCertificates() {
   const certGallery = document.getElementById("certificatesGallery");
+  if (!certGallery) return;
+
   certGallery.innerHTML = certificates
-    .map(
-      (cert, index) => `
+    .map((cert, index) => {
+      const isImage = cert.image.includes("/") || cert.image.includes(".");
+      const imageHTML = isImage
+        ? `<img src="${cert.image}" alt="${cert.title} logo" />`
+        : `<i class="${cert.image}"></i>`;
+
+      return `
     <div class="cert-card" data-cert-id="${cert.id}" style="animation-delay: ${index * 0.08}s">
-      <div class="cert-card__image"><i class="${cert.image}"></i></div>
+      <div class="cert-card__image">${imageHTML}</div>
       <div class="cert-card__info">
         <h4 class="cert-card__title">${cert.title}</h4>
         <p class="cert-card__issuer">${cert.issuer}</p>
         <p class="cert-card__year">${cert.year}</p>
       </div>
     </div>
-  `,
-    )
+  `;
+    })
     .join("");
 
   // Add click listeners to open modal
-  document.querySelectorAll(".cert-card").forEach((card) => {
+  certGallery.querySelectorAll(".cert-card").forEach((card) => {
     card.addEventListener("click", () => {
-      const certId = parseInt(card.dataset.certId);
+      const certId = parseInt(card.dataset.certId, 10);
       const cert = certificates.find((c) => c.id === certId);
-      openCertModal(cert);
+      if (cert) openCertModal(cert);
     });
   });
 }
 
 /* ============ MODAL FUNCTIONS ============ */
 function openCertModal(cert) {
+  if (!cert) return;
   const modal = document.getElementById("certModal");
-  document.getElementById("modalImage").src = "";
-  document.getElementById("modalImage").alt = cert.title;
+  const modalImage = document.getElementById("modalImage");
+  const modalLink = document.getElementById("modalLink");
+  const isImage = cert.image?.includes("/") || cert.image?.includes(".");
+  if (isImage) {
+    modalImage.src = cert.image;
+    modalImage.alt = cert.title;
+    modalImage.style.display = "block";
+  } else {
+    modalImage.src = "";
+    modalImage.style.display = "none";
+  }
   document.getElementById("modalTitle").textContent = cert.title;
   document.getElementById("modalIssuer").textContent = cert.issuer;
   document.getElementById("modalYear").textContent = cert.year;
-  document.getElementById("modalLink").href = cert.credentialLink;
+  if (cert.credentialLink) {
+    modalLink.href = cert.credentialLink;
+    modalLink.style.display = "inline-block";
+  } else {
+    modalLink.removeAttribute("href");
+    modalLink.style.display = "none";
+  }
   modal.classList.add("active");
 }
 
