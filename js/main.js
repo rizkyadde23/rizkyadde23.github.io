@@ -18,7 +18,11 @@ const techStack = [
   { name: "Figma", category: "tools", icon: "figma-plain" },
   { name: "VSCode", category: "tools", icon: "vscode-plain" },
   { name: "Arduino IDE", category: "tools", icon: "arduino-plain" },
-  { name: "Android Studio", category: "tools", icon: "androidstudio-plain-wordmark" },
+  {
+    name: "Android Studio",
+    category: "tools",
+    icon: "androidstudio-plain-wordmark",
+  },
   { name: "AI Agent", category: "tools", icon: "claudecode-plain" },
 ];
 
@@ -35,7 +39,8 @@ const projects = [
   {
     id: 2,
     title: "SehatYuk",
-    description: "Aplikasi Artikel Kesehatan. Dengan sistem autentikasi dan database per user sehingga dapat aplikasi yang berbasis personalisasi serta penyimpanan riwayat baca user.",
+    description:
+      "Aplikasi Artikel Kesehatan. Dengan sistem autentikasi dan database per user sehingga dapat aplikasi yang berbasis personalisasi serta penyimpanan riwayat baca user.",
     tags: ["Flutter", "Firebase", "Mobile", "Android Studio"],
     image: "assets/images/projects/project-2.jpeg",
     repo: "https://github.com/farielzky/sehatyuk-app",
@@ -43,37 +48,32 @@ const projects = [
   {
     id: 3,
     title: "ALPRO",
-    description: "Website Pembacaan Plat Nomor Kendaraan. Website pembacaan plat nomor kendaraan menggunakan pengolahan citra berbasis YoloV8n dan OCR",
-    tags: ["Python", "YOLOV8n", "OCR", "Image Processing","Machine Learning"],
+    description:
+      "Website Pembacaan Plat Nomor Kendaraan. Website pembacaan plat nomor kendaraan menggunakan pengolahan citra berbasis YoloV8n dan OCR",
+    tags: ["Python", "YOLOV8n", "OCR", "Image Processing", "Machine Learning"],
     image: "assets/images/projects/project-3.jpeg",
-    repo: "https://github.com",
+    repo: "https://github.com/rizkyadde23/PC_Plat_Kendaraan",
   },
 ];
 
 const experience = [
   {
-    year: "2023 - Present",
-    title: "Template 1",
-    company: "Tech Studio",
-    details: "Lorem",
+    year: "May 2026 - now",
+    title: "Member of Mobile Development Division",
+    company: "Information Technology Club UPNYK",
+    details: "",
   },
   {
-    year: "2021 - 2023",
-    title: "Template 2",
-    company: "Digital Agency",
-    details: "Lorem",
+    year: "March 2026 - Desember 2026",
+    title: "Head of Academic and Research Division",
+    company: "Badan Eksekutif Mahasiswa Fakultas Teknik Industri UPNYK",
+    details: "",
   },
   {
-    year: "2020 - 2021",
-    title: "Template 3",
-    company: "Startup Momentum",
-    details: "Lorem",
-  },
-  {
-    year: "2019 - 2020",
-    title: "Template 4",
-    company: "Web Solutions",
-    details: "Lorem",
+    year: "March 2025 - Desember 2025",
+    title: "Staff of Ministry of Development, Career, and Innovation",
+    company: "Badan Eksekutif Mahasiswa Keluarga Mahasiswa UPNYK",
+    details: "",
   },
 ];
 
@@ -183,8 +183,8 @@ function renderExperience() {
       (exp, index) => `
     <div class="experience-item" style="animation-delay: ${index * 0.1}s">
       <div class="experience-item__year">${exp.year}</div>
-      <h3 class="experience-item__title">${exp.title}</h3>
-      <p class="experience-item__company">${exp.company}</p>
+      <h2 class="experience-item__company">${exp.company}</h2>
+      <p class="experience-item__title">${exp.title}</p>
       <p class="experience-item__details">${exp.details}</p>
     </div>
   `,

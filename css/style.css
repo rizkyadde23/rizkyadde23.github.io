@@ -954,12 +954,12 @@ main > section {
 .experience-item__title {
   font-weight: 700;
   font-size: 1.1rem;
-  color: var(--ink-dark);
+  color: #666;
   margin: 0.5rem 0;
 }
 
 .experience-item__company {
-  color: #666;
+  color: var(--ink-dark);
   font-weight: 500;
   margin-bottom: 0.5rem;
 }
